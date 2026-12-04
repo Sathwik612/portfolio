@@ -12,18 +12,21 @@
   <link rel="stylesheet" href="assets/css/styles.css">
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <div class="scroll-progress" aria-hidden="true"><span id="scroll-progress-bar"></span></div>
   <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
   <header class="topbar">
     <a class="brand" href="#home"><span class="brand-mark">S</span><span>SATHWIK<span class="brand-dot">.</span></span></a>
-    <nav aria-label="Main navigation">
+    <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="site-navigation"><span></span><span></span><span></span></button>
+    <nav id="site-navigation" aria-label="Main navigation">
       <a href="#work">Work</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
     </nav>
     <a class="top-link" href="https://github.com/Sathwik612" target="_blank" rel="noreferrer">GitHub <span>↗</span></a>
   </header>
 
-  <main id="home">
-    <section class="hero wrap">
-      <div class="hero-copy">
+  <main id="main-content">
+    <section class="hero wrap" id="home">
+    <div class="hero-copy">
         <div class="eyebrow"><span class="pulse"></span> SOFTWARE ENGINEERING · APPLIED AI</div>
         <h1>Building intelligent software.<br><span>Solving real problems.</span></h1>
         <p class="hero-lead">I'm Sathwik — a software engineer focused on Python, backend development, and AI/ML. I turn practical problems into useful applications, automation, and intelligent systems.</p>
@@ -57,43 +60,55 @@
 
     <section class="section wrap" id="work">
       <div class="section-heading"><div><div class="eyebrow">01 / SELECTED WORK</div><h2>Projects that make<br><span>ideas useful.</span></h2></div><p>A selection of engineering and AI projects. Each project page should include the problem, architecture, implementation, setup, and lessons learned.</p></div>
+      <div class="project-toolbar" aria-label="Filter projects">
+        <div class="project-filters" role="group" aria-label="Filter projects by category">
+          <button class="filter-button is-active" type="button" data-filter="all" aria-pressed="true">All projects <span>6</span></button>
+          <button class="filter-button" type="button" data-filter="automation" aria-pressed="false">Automation</button>
+          <button class="filter-button" type="button" data-filter="vision" aria-pressed="false">Computer vision</button>
+          <button class="filter-button" type="button" data-filter="ai" aria-pressed="false">AI / ML</button>
+          <button class="filter-button" type="button" data-filter="backend" aria-pressed="false">Backend</button>
+          <button class="filter-button" type="button" data-filter="web" aria-pressed="false">Web</button>
+        </div>
+        <span class="project-count" id="project-count" aria-live="polite">Showing 6 projects</span>
+      </div>
       <div class="project-grid">
-        <article class="project-card project-featured">
+        <article class="project-card project-featured" data-category="automation">
           <div class="project-top"><span class="project-index">01</span><span class="project-type">AUTOMATION · WORKFLOW</span></div>
           <div class="project-visual visual-mail"><div class="mail-card"><span class="mail-icon">✉</span><div><b>Follow-up workflow</b><small>CSV → Review → Send</small></div><span class="mail-check">✓</span></div><div class="mail-tags"><span>FL 1–FL 5</span><span>CSV EXPORT</span><span>SMTP</span></div></div>
           <h3>Lumos Follow-Up Email Generator</h3><p>Interactive CSV-in, Brevo-ready CSV-out workflow with state/stage handling, signatures, review flags, preview, download, and a companion PHP SMTP sender.</p>
           <div class="tags"><span>HTML</span><span>JavaScript</span><span>PHP</span><span>PHPMailer</span></div>
+          <button class="quick-view" type="button">Quick view <span>＋</span></button>
           <a class="project-link" href="https://github.com/Sathwik612" target="_blank" rel="noreferrer">Find project repository <span>↗</span></a>
         </article>
-        <article class="project-card">
+        <article class="project-card" data-category="vision">
           <div class="project-top"><span class="project-index">02</span><span class="project-type">COMPUTER VISION</span></div>
           <div class="project-visual visual-football"><div class="pitch"><i></i><i></i><i></i><i></i><span class="track-dot d1"></span><span class="track-dot d2"></span><span class="track-dot d3"></span><span class="track-dot d4"></span></div></div>
           <h3>Football Player Tracking & Analysis</h3><p>Computer-vision pipeline exploring player detection, tracking, OCR, and team segmentation from match footage.</p>
           <div class="tags"><span>Python</span><span>YOLOv8</span><span>OpenCV</span><span>OCR</span></div>
           <a class="project-link" href="https://github.com/Sathwik612/Football-Players-Tracking" target="_blank" rel="noreferrer">View repository <span>↗</span></a>
         </article>
-        <article class="project-card">
+        <article class="project-card" data-category="ai">
           <div class="project-top"><span class="project-index">03</span><span class="project-type">AI · DRUG DISCOVERY</span></div>
           <div class="project-visual visual-molecule"><div class="molecule"><i></i><i></i><i></i><i></i><i></i><b>AI</b></div></div>
           <h3>AI Drug Discovery Platform</h3><p>Exploring molecular data and computational drug discovery workflows, including molecular properties and ADMET-oriented research.</p>
           <div class="tags"><span>Python</span><span>Flask</span><span>MongoDB</span><span>ML</span></div>
           <a class="project-link" href="https://github.com/Sathwik612" target="_blank" rel="noreferrer">Explore GitHub <span>↗</span></a>
         </article>
-        <article class="project-card">
+        <article class="project-card" data-category="backend">
           <div class="project-top"><span class="project-index">04</span><span class="project-type">BACKEND · OPERATIONS</span></div>
           <div class="project-visual visual-factory"><div class="factory-ui"><div class="factory-side"></div><div class="factory-content"><i></i><i></i><i></i><div class="factory-bars"><b></b><b></b><b></b><b></b></div></div></div></div>
           <h3>Sugar Factory Intelligence</h3><p>Operational application work involving role-based access, approval workflows, alerts, PostgreSQL, and timezone-aware reporting.</p>
           <div class="tags"><span>PostgreSQL</span><span>Backend</span><span>Workflows</span></div>
           <a class="project-link" href="https://github.com/Sathwik612" target="_blank" rel="noreferrer">Explore GitHub <span>↗</span></a>
         </article>
-        <article class="project-card">
+        <article class="project-card" data-category="ai">
           <div class="project-top"><span class="project-index">05</span><span class="project-type">NLP · TRANSFORMERS</span></div>
           <div class="project-visual visual-nlp"><div class="sentiment"><span>TEXT</span><b>→</b><span class="sentiment-chip">RoBERTa</span><b>→</b><span>INSIGHT</span></div><div class="sentiment-lines"><i></i><i></i><i></i></div></div>
           <h3>Twitter Sentiment & Summary Analysis</h3><p>Transformer-based sentiment analysis and text summarization experiments for social media content.</p>
           <div class="tags"><span>Python</span><span>RoBERTa</span><span>NLP</span></div>
           <a class="project-link" href="https://github.com/Sathwik612" target="_blank" rel="noreferrer">Explore GitHub <span>↗</span></a>
         </article>
-        <article class="project-card">
+        <article class="project-card" data-category="web">
           <div class="project-top"><span class="project-index">06</span><span class="project-type">WEB · AUTOMATION</span></div>
           <div class="project-visual visual-web"><div class="browser"><div class="browser-bar"><i></i><i></i><i></i></div><div class="browser-body"><b></b><span></span><span></span><div></div></div></div></div>
           <h3>Web & Workflow Engineering</h3><p>WordPress page customization, HTML/CSS layout fixes, reusable structures, and automation for repetitive business workflows.</p>
@@ -119,6 +134,18 @@
 
     <section class="contact-section" id="contact"><div class="wrap contact-inner"><div class="eyebrow">04 / LET'S CONNECT</div><h2>Have an interesting<br><span>problem to solve?</span></h2><p>I'm always interested in meaningful engineering work, AI/ML projects, and opportunities to learn with strong teams.</p><div class="hero-actions"><a class="button button-primary" href="https://www.linkedin.com/in/sathwiknh1/" target="_blank" rel="noreferrer">Connect on LinkedIn ↗</a><a class="button button-ghost" href="https://github.com/Sathwik612" target="_blank" rel="noreferrer">Explore GitHub ↗</a></div></div></section>
   </main>
+  <div class="project-modal" id="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
+    <div class="modal-backdrop" data-modal-close></div>
+    <div class="modal-panel">
+      <button class="modal-close" type="button" aria-label="Close project details" data-modal-close>×</button>
+      <div class="eyebrow">PROJECT SNAPSHOT</div>
+      <h2 id="modal-title"></h2>
+      <p id="modal-description"></p>
+      <div class="tags" id="modal-tags"></div>
+      <a class="button button-primary" id="modal-repo" href="https://github.com/Sathwik612" target="_blank" rel="noreferrer">Open repository ↗</a>
+    </div>
+  </div>
+  <button class="back-to-top" type="button" aria-label="Back to top">↑</button>
   <footer class="footer wrap"><a class="brand" href="#home"><span class="brand-mark">S</span><span>SATHWIK<span class="brand-dot">.</span></span></a><span>Designed & built by Sathwik N H</span><span>© <span id="year"></span></span></footer>
   <script src="assets/js/main.js"></script>
 </body>
