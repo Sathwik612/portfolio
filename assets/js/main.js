@@ -116,3 +116,51 @@ if ('IntersectionObserver' in window) {
   }, { rootMargin: '-35% 0px -55% 0px' });
   sections.forEach(section => sectionObserver.observe(section));
 }
+
+
+// Optional visual-effects control: useful for visitors who prefer a calmer page.
+const effectsToggle = document.getElementById('effects-toggle');
+if (effectsToggle) {
+  effectsToggle.addEventListener('click', () => {
+    const isOn = effectsToggle.getAttribute('aria-pressed') === 'true';
+    document.body.classList.toggle('effects-off', isOn);
+    effectsToggle.setAttribute('aria-pressed', String(!isOn));
+    effectsToggle.setAttribute('aria-label', isOn ? 'Turn visual effects on' : 'Turn visual effects off');
+    effectsToggle.querySelector('.effects-label').textContent = isOn ? 'Effects off' : 'Effects on';
+    const toast = document.getElementById('site-toast');
+    if (toast) {
+      toast.textContent = isOn ? 'Visual effects paused' : 'Visual effects enabled';
+      toast.classList.add('is-visible');
+      window.clearTimeout(window.__siteToastTimer);
+      window.__siteToastTimer = window.setTimeout(() => toast.classList.remove('is-visible'), 1700);
+    }
+  });
+}
+
+// Subtle pointer-following light on project cards (disabled for touch and reduced motion).
+if (window.matchMedia('(hover: hover) and (pointer: fine)').matches &&
+    !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  projectCards.forEach(card => {
+    card.addEventListener('pointermove', event => {
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty('--pointer-x', (event.clientX - rect.left) + 'px');
+      card.style.setProperty('--pointer-y', (event.clientY - rect.top) + 'px');
+    });
+  });
+}
+
+// Keep keyboard focus inside the project dialog while it is open.
+document.addEventListener('keydown', event => {
+  if (event.key !== 'Tab' || !modal.classList.contains('is-open')) return;
+  const focusable = [...modal.querySelectorAll('a[href],button:not([disabled])')];
+  if (!focusable.length) return;
+  const first = focusable[0];
+  const last = focusable[focusable.length - 1];
+  if (event.shiftKey && document.activeElement === first) {
+    event.preventDefault();
+    last.focus();
+  } else if (!event.shiftKey && document.activeElement === last) {
+    event.preventDefault();
+    first.focus();
+  }
+});

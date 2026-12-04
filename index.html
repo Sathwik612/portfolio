@@ -21,7 +21,10 @@
     <nav id="site-navigation" aria-label="Main navigation">
       <a href="#work">Work</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
     </nav>
-    <a class="top-link" href="https://github.com/Sathwik612" target="_blank" rel="noreferrer">GitHub <span>↗</span></a>
+    <div class="header-actions">
+      <button class="effects-toggle" id="effects-toggle" type="button" aria-pressed="true" aria-label="Turn visual effects off" title="Toggle visual effects"><span class="effects-icon">✳</span><span class="effects-label">Effects on</span></button>
+      <a class="top-link" href="https://github.com/Sathwik612" target="_blank" rel="noreferrer">GitHub <span>↗</span></a>
+    </div>
   </header>
 
   <main id="main-content">
@@ -35,9 +38,16 @@
           <a class="button button-ghost" href="https://www.linkedin.com/in/sathwiknh1/" target="_blank" rel="noreferrer">Connect on LinkedIn ↗</a>
         </div>
         <div class="hero-meta"><span>BASED IN BENGALURU, INDIA</span><span class="meta-line"></span><span>OPEN TO SOFTWARE & AI/ML OPPORTUNITIES</span></div>
+        <div class="hero-proof" aria-label="Portfolio highlights">
+          <div><strong>06</strong><span>FEATURED PROJECTS</span></div>
+          <i></i>
+          <div><strong>AI <b>×</b> SWE</strong><span>AREAS OF INTEREST</span></div>
+          <i></i>
+          <div><strong>BUILD</strong><span>LEARN · ITERATE</span></div>
+        </div>
       </div>
       <aside class="hero-panel">
-        <div class="panel-top"><span>ENGINEERING PROFILE</span><span class="panel-status">● ACTIVE</span></div>
+        <div class="panel-top"><span>ENGINEERING PROFILE</span><span class="panel-status"><i></i> AVAILABLE TO BUILD</span></div>
         <div class="code-window">
           <div class="code-head"><i></i><i></i><i></i><span>about.py</span></div>
           <pre><span class="code-purple">class</span> <span class="code-blue">Engineer</span>:
@@ -71,7 +81,7 @@
         </div>
         <span class="project-count" id="project-count" aria-live="polite">Showing 6 projects</span>
       </div>
-      <div class="project-grid">
+      <div class="project-grid" aria-live="polite">
         <article class="project-card project-featured" data-category="automation">
           <div class="project-top"><span class="project-index">01</span><span class="project-type">AUTOMATION · WORKFLOW</span></div>
           <div class="project-visual visual-mail"><div class="mail-card"><span class="mail-icon">✉</span><div><b>Follow-up workflow</b><small>CSV → Review → Send</small></div><span class="mail-check">✓</span></div><div class="mail-tags"><span>FL 1–FL 5</span><span>CSV EXPORT</span><span>SMTP</span></div></div>
@@ -145,6 +155,7 @@
       <a class="button button-primary" id="modal-repo" href="https://github.com/Sathwik612" target="_blank" rel="noreferrer">Open repository ↗</a>
     </div>
   </div>
+  <div class="toast" id="site-toast" role="status" aria-live="polite"></div>
   <button class="back-to-top" type="button" aria-label="Back to top">↑</button>
   <footer class="footer wrap"><a class="brand" href="#home"><span class="brand-mark">S</span><span>SATHWIK<span class="brand-dot">.</span></span></a><span>Designed & built by Sathwik N H</span><span>© <span id="year"></span></span></footer>
   <script src="assets/js/main.js"></script>
